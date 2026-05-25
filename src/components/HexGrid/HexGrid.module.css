@@ -1,21 +1,21 @@
 .chartWrap {
-  width: 100%;
-  overflow-x: auto;
+	width: 100%;
+	overflow-x: auto;
 }
 
 .hexGrid {
-  display: flex;
-  flex-direction: column;
+	display: flex;
+	flex-direction: column;
 }
 
 .hexRow {
-  display: flex;
+	display: flex;
 }
 
 .hexRow + .hexRow {
-  margin-top: -17px;
+	margin-top: -17px;
 }
 
 .hexRowOffset {
-  margin-left: 31px;
+	margin-left: 31px;
 }

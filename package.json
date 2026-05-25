@@ -1,19 +1,21 @@
 {
-  "name": "warpaints-catalogue",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "preact": "^10.25.0"
-  },
-  "devDependencies": {
-    "@preact/preset-vite": "^2.9.5",
-    "typescript": "^6.0.3",
-    "vite": "^8.0.14"
-  }
+	"name": "warpaints-catalogue",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc && vite build",
+		"preview": "vite preview",
+		"lint": "biome format --write"
+	},
+	"dependencies": {
+		"@biomejs/biome": "^2.4.15",
+		"preact": "^10.25.0"
+	},
+	"devDependencies": {
+		"@preact/preset-vite": "^2.9.5",
+		"typescript": "^6.0.3",
+		"vite": "^8.0.14"
+	}
 }

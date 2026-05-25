@@ -1,141 +1,141 @@
 .toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-bottom: 14px;
-  padding: 10px 12px;
-  background: var(--color-background-secondary);
-  border-radius: var(--border-radius-md);
-  border: 0.5px solid var(--color-border-tertiary);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	margin-bottom: 14px;
+	padding: 10px 12px;
+	background: var(--color-background-secondary);
+	border-radius: var(--border-radius-md);
+	border: 0.5px solid var(--color-border-tertiary);
 }
 
 .toolbarTitle {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  width: 100%;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--color-text-secondary);
+	width: 100%;
 }
 
 .toolbarRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  width: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	width: 100%;
 }
 
 .toolbarSection {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  width: 100%;
-  border-top: 0.5px solid var(--color-border-tertiary);
-  padding-top: 8px;
-  margin-top: 2px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	width: 100%;
+	border-top: 0.5px solid var(--color-border-tertiary);
+	padding-top: 8px;
+	margin-top: 2px;
 }
 
 .toolbarSectionLabel {
-  font-size: 11px;
-  color: var(--color-text-tertiary);
-  width: 100%;
-  margin-bottom: -4px;
+	font-size: 11px;
+	color: var(--color-text-tertiary);
+	width: 100%;
+	margin-bottom: -4px;
 }
 
 .setToggle {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  user-select: none;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	cursor: pointer;
+	user-select: none;
 }
 
-.setToggle input[type='checkbox'] {
-  display: none;
+.setToggle input[type="checkbox"] {
+	display: none;
 }
 
 .swatch {
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
-  border: 2px solid transparent;
-  flex-shrink: 0;
-  opacity: 0.4;
-  transition: opacity 0.15s;
+	width: 16px;
+	height: 16px;
+	border-radius: 3px;
+	border: 2px solid transparent;
+	flex-shrink: 0;
+	opacity: 0.4;
+	transition: opacity 0.15s;
 }
 
 .swatchActive {
-  opacity: 1;
+	opacity: 1;
 }
 
 .setLabel {
-  font-size: 12px;
-  color: var(--color-text-primary);
+	font-size: 12px;
+	color: var(--color-text-primary);
 }
 
 .setCount {
-  font-size: 10px;
-  color: var(--color-text-secondary);
+	font-size: 10px;
+	color: var(--color-text-secondary);
 }
 
 .customControls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-top: 0.5px solid var(--color-border-tertiary);
-  padding-top: 8px;
-  margin-top: 2px;
-  width: 100%;
-  flex-wrap: wrap;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	border-top: 0.5px solid var(--color-border-tertiary);
+	padding-top: 8px;
+	margin-top: 2px;
+	width: 100%;
+	flex-wrap: wrap;
 }
 
 .customLabel {
-  font-size: 11px;
-  color: var(--color-text-tertiary);
+	font-size: 11px;
+	color: var(--color-text-tertiary);
 }
 
 .customToggle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  user-select: none;
-  font-size: 12px;
-  color: var(--color-text-primary);
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	user-select: none;
+	font-size: 12px;
+	color: var(--color-text-primary);
 }
 
-.customToggle input[type='checkbox'] {
-  display: none;
+.customToggle input[type="checkbox"] {
+	display: none;
 }
 
 .customActiveSwatch {
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
-  border: 2px solid #c0392b;
-  background: #e74c3c;
-  opacity: 0.4;
-  transition: opacity 0.15s;
-  flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	border-radius: 3px;
+	border: 2px solid #c0392b;
+	background: #e74c3c;
+	opacity: 0.4;
+	transition: opacity 0.15s;
+	flex-shrink: 0;
 }
 
 .customActiveSwatchOn {
-  opacity: 1;
+	opacity: 1;
 }
 
 .customCount {
-  font-size: 11px;
-  color: var(--color-text-secondary);
+	font-size: 11px;
+	color: var(--color-text-secondary);
 }
 
 .clearBtn {
-  font-size: 11px;
-  color: var(--color-text-secondary);
-  background: none;
-  border: 0.5px solid var(--color-border-secondary);
-  border-radius: var(--border-radius-md);
-  padding: 3px 8px;
-  cursor: pointer;
+	font-size: 11px;
+	color: var(--color-text-secondary);
+	background: none;
+	border: 0.5px solid var(--color-border-secondary);
+	border-radius: var(--border-radius-md);
+	padding: 3px 8px;
+	cursor: pointer;
 }
 
 .clearBtn:hover {
-  background: var(--color-background-secondary);
+	background: var(--color-background-secondary);
 }
