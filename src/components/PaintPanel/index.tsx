@@ -14,6 +14,7 @@ interface Props {
 	wantedPaints: Set<string>;
 	onRemoveOwned: (name: string) => void;
 	onRemoveWanted: (name: string) => void;
+	onMoveWantedToOwned: (name: string) => void;
 }
 
 export function PaintPanel({
@@ -22,6 +23,7 @@ export function PaintPanel({
 	wantedPaints,
 	onRemoveOwned,
 	onRemoveWanted,
+	onMoveWantedToOwned,
 }: Props) {
 	const ownedList = useMemo(
 		() => GRID_ORDER.filter((n) => ownedPaints.has(n)),
@@ -48,6 +50,7 @@ export function PaintPanel({
 					items={wantedList}
 					accentColor="#e67e22"
 					onRemove={onRemoveWanted}
+					onMoveToOwned={onMoveWantedToOwned}
 				/>
 			</div>
 		</div>
@@ -60,9 +63,17 @@ interface SectionProps {
 	items: string[];
 	accentColor: string;
 	onRemove: (name: string) => void;
+	onMoveToOwned?: (name: string) => void;
 }
 
-function Section({ title, count, items, accentColor, onRemove }: SectionProps) {
+function Section({
+	title,
+	count,
+	items,
+	accentColor,
+	onRemove,
+	onMoveToOwned,
+}: SectionProps) {
 	return (
 		<div class={styles.section}>
 			<div
@@ -82,6 +93,15 @@ function Section({ title, count, items, accentColor, onRemove }: SectionProps) {
 								style={{ background: PAINT_HEX[name] }}
 							/>
 							<span class={styles.itemName}>{name}</span>
+							{onMoveToOwned && (
+								<button
+									class={styles.moveBtn}
+									onClick={() => onMoveToOwned(name)}
+									title={`Mark ${name} as owned`}
+								>
+									✓
+								</button>
+							)}
 							<button
 								class={styles.removeBtn}
 								onClick={() => onRemove(name)}

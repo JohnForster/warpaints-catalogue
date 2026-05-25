@@ -101,6 +101,15 @@ export function App() {
 		});
 	}, []);
 
+	const handleMoveWantedToOwned = useCallback((name: string) => {
+		setOwnedPaints((prev) => new Set([...prev, name]));
+		setWantedPaints((prev) => {
+			const next = new Set(prev);
+			next.delete(name);
+			return next;
+		});
+	}, []);
+
 	return (
 		<div class={styles.app}>
 			<h2 class={styles.srOnly}>
@@ -135,6 +144,7 @@ export function App() {
 					wantedPaints={wantedPaints}
 					onRemoveOwned={handleRemoveOwned}
 					onRemoveWanted={handleRemoveWanted}
+					onMoveWantedToOwned={handleMoveWantedToOwned}
 				/>
 			</div>
 			<Tooltip

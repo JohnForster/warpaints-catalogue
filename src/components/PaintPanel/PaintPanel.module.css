@@ -85,6 +85,26 @@
 	white-space: nowrap;
 }
 
+.moveBtn {
+	background: none;
+	border: none;
+	font-size: 12px;
+	line-height: 1;
+	color: var(--color-text-tertiary);
+	cursor: pointer;
+	padding: 0 2px;
+	opacity: 0;
+	transition: opacity 0.1s;
+}
+
+.item:hover .moveBtn {
+	opacity: 1;
+}
+
+.moveBtn:hover {
+	color: #27ae60;
+}
+
 .removeBtn {
 	background: none;
 	border: none;
