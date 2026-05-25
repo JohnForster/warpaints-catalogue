@@ -92,33 +92,42 @@
 	color: var(--color-text-tertiary);
 }
 
-.customToggle {
-	display: flex;
-	align-items: center;
-	gap: 6px;
+.modeBtn {
+	font-size: 11px;
+	color: var(--color-text-secondary);
+	background: none;
+	border: 0.5px solid var(--color-border-secondary);
+	border-radius: var(--border-radius-md);
+	padding: 3px 9px;
 	cursor: pointer;
-	user-select: none;
-	font-size: 12px;
-	color: var(--color-text-primary);
+	transition:
+		background 0.12s,
+		color 0.12s,
+		border-color 0.12s;
 }
 
-.customToggle input[type="checkbox"] {
-	display: none;
+.modeBtn:hover {
+	background: var(--color-background-primary);
 }
 
-.customActiveSwatch {
-	width: 16px;
-	height: 16px;
-	border-radius: 3px;
-	border: 2px solid #c0392b;
-	background: #e74c3c;
-	opacity: 0.4;
-	transition: opacity 0.15s;
-	flex-shrink: 0;
+.modeBtnOwned {
+	background: #27ae60;
+	border-color: #27ae60;
+	color: #fff;
 }
 
-.customActiveSwatchOn {
-	opacity: 1;
+.modeBtnOwned:hover {
+	background: #2ecc71;
+}
+
+.modeBtnWanted {
+	background: #2980b9;
+	border-color: #2980b9;
+	color: #fff;
+}
+
+.modeBtnWanted:hover {
+	background: #3498db;
 }
 
 .customCount {
@@ -138,4 +147,28 @@
 
 .clearBtn:hover {
 	background: var(--color-background-secondary);
+}
+
+.panelBtn {
+	font-size: 14px;
+	line-height: 1;
+	color: var(--color-text-secondary);
+	background: none;
+	border: 0.5px solid var(--color-border-secondary);
+	border-radius: var(--border-radius-md);
+	padding: 2px 8px;
+	cursor: pointer;
+	margin-left: auto;
+	transition:
+		background 0.12s,
+		color 0.12s;
+}
+
+.panelBtn:hover {
+	background: var(--color-background-primary);
+}
+
+.panelBtnOpen {
+	background: var(--color-background-primary);
+	color: var(--color-text-primary);
 }

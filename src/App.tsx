@@ -1,9 +1,12 @@
 import { useState, useCallback } from "preact/hooks";
+import type { SelectMode } from "./types";
 import { SETS } from "./data/sets";
 import { Toolbar } from "./components/Toolbar";
 import { HexGrid } from "./components/HexGrid";
+import { PaintPanel } from "./components/PaintPanel";
 import { Tooltip } from "./components/Tooltip";
 import { useOwnedPaints } from "./hooks/useOwnedPaints";
+import { useWantedPaints } from "./hooks/useWantedPaints";
 import styles from "./App.module.css";
 
 const initialToggles = Object.fromEntries(SETS.map((s) => [s.id, false]));
@@ -18,8 +21,10 @@ interface TooltipState {
 export function App() {
 	const [activeToggles, setActiveToggles] =
 		useState<Record<string, boolean>>(initialToggles);
-	const [customSelected, setCustomSelected] = useOwnedPaints();
-	const [selectModeOn, setSelectModeOn] = useState(false);
+	const [ownedPaints, setOwnedPaints] = useOwnedPaints();
+	const [wantedPaints, setWantedPaints] = useWantedPaints();
+	const [selectMode, setSelectMode] = useState<SelectMode>("off");
+	const [panelOpen, setPanelOpen] = useState(false);
 	const [tooltip, setTooltip] = useState<TooltipState>({
 		visible: false,
 		name: "",
@@ -33,15 +38,35 @@ export function App() {
 
 	const handleCellClick = useCallback(
 		(name: string) => {
-			if (!selectModeOn) return;
-			setCustomSelected((prev) => {
-				const next = new Set(prev);
-				if (next.has(name)) next.delete(name);
-				else next.add(name);
-				return next;
-			});
+			if (selectMode === "owned") {
+				setOwnedPaints((prev) => {
+					const next = new Set(prev);
+					if (next.has(name)) next.delete(name);
+					else next.add(name);
+					return next;
+				});
+				setWantedPaints((prev) => {
+					if (!prev.has(name)) return prev;
+					const next = new Set(prev);
+					next.delete(name);
+					return next;
+				});
+			} else if (selectMode === "wanted") {
+				setWantedPaints((prev) => {
+					const next = new Set(prev);
+					if (next.has(name)) next.delete(name);
+					else next.add(name);
+					return next;
+				});
+				setOwnedPaints((prev) => {
+					if (!prev.has(name)) return prev;
+					const next = new Set(prev);
+					next.delete(name);
+					return next;
+				});
+			}
 		},
-		[selectModeOn],
+		[selectMode],
 	);
 
 	const handleCellHover = useCallback(
@@ -56,7 +81,24 @@ export function App() {
 	}, []);
 
 	const handleClear = useCallback(() => {
-		setCustomSelected(new Set());
+		setOwnedPaints(new Set());
+		setWantedPaints(new Set());
+	}, []);
+
+	const handleRemoveOwned = useCallback((name: string) => {
+		setOwnedPaints((prev) => {
+			const next = new Set(prev);
+			next.delete(name);
+			return next;
+		});
+	}, []);
+
+	const handleRemoveWanted = useCallback((name: string) => {
+		setWantedPaints((prev) => {
+			const next = new Set(prev);
+			next.delete(name);
+			return next;
+		});
 	}, []);
 
 	return (
@@ -68,27 +110,41 @@ export function App() {
 			<Toolbar
 				sets={SETS}
 				activeToggles={activeToggles}
-				selectModeOn={selectModeOn}
-				customCount={customSelected.size}
+				selectMode={selectMode}
+				ownedCount={ownedPaints.size}
+				wantedCount={wantedPaints.size}
+				panelOpen={panelOpen}
 				onToggle={handleToggle}
-				onSelectModeChange={setSelectModeOn}
+				onSelectModeChange={setSelectMode}
+				onTogglePanel={() => setPanelOpen((o) => !o)}
 				onClear={handleClear}
 			/>
-			<HexGrid
-				activeToggles={activeToggles}
-				customSelected={customSelected}
-				selectModeOn={selectModeOn}
-				onCellClick={handleCellClick}
-				onCellHover={handleCellHover}
-				onCellLeave={handleCellLeave}
-			/>
+			<div class={styles.body}>
+				<HexGrid
+					activeToggles={activeToggles}
+					ownedPaints={ownedPaints}
+					wantedPaints={wantedPaints}
+					selectActive={selectMode !== "off"}
+					onCellClick={handleCellClick}
+					onCellHover={handleCellHover}
+					onCellLeave={handleCellLeave}
+				/>
+				<PaintPanel
+					open={panelOpen}
+					ownedPaints={ownedPaints}
+					wantedPaints={wantedPaints}
+					onRemoveOwned={handleRemoveOwned}
+					onRemoveWanted={handleRemoveWanted}
+				/>
+			</div>
 			<Tooltip
 				name={tooltip.name}
 				x={tooltip.x}
 				y={tooltip.y}
 				visible={tooltip.visible}
-				customSelected={customSelected}
-				selectModeOn={selectModeOn}
+				ownedPaints={ownedPaints}
+				wantedPaints={wantedPaints}
+				selectMode={selectMode}
 			/>
 		</div>
 	);

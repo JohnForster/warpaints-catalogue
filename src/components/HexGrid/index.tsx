@@ -12,8 +12,9 @@ interface TooltipTarget {
 
 interface Props {
 	activeToggles: Record<string, boolean>;
-	customSelected: Set<string>;
-	selectModeOn: boolean;
+	ownedPaints: Set<string>;
+	wantedPaints: Set<string>;
+	selectActive: boolean;
 	onCellClick: (name: string) => void;
 	onCellHover: (target: TooltipTarget) => void;
 	onCellLeave: () => void;
@@ -21,8 +22,9 @@ interface Props {
 
 export function HexGrid({
 	activeToggles,
-	customSelected,
-	selectModeOn,
+	ownedPaints,
+	wantedPaints,
+	selectActive,
 	onCellClick,
 	onCellHover,
 	onCellLeave,
@@ -45,8 +47,9 @@ export function HexGrid({
 								key={paint.name}
 								paint={paint}
 								activeSets={activeSetsFor(paint.name)}
-								isCustomSelected={customSelected.has(paint.name)}
-								selectModeOn={selectModeOn}
+								isOwned={ownedPaints.has(paint.name)}
+								isWanted={wantedPaints.has(paint.name)}
+								selectActive={selectActive}
 								onClick={() => onCellClick(paint.name)}
 								onMouseEnter={(e) =>
 									onCellHover({ name: paint.name, x: e.clientX, y: e.clientY })

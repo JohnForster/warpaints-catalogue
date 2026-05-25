@@ -1,6 +1,16 @@
+export type PaintKind =
+	| "effects"
+	| "glow"
+	| "metallic"
+	| "tone"
+	| "varnish"
+	| "primer"
+	| "medium";
+
 export interface Paint {
 	name: string;
 	hex: string;
+	kind?: PaintKind;
 }
 
 export interface PaintRow {
@@ -214,6 +224,75 @@ export const ROWS: PaintRow[] = [
 			{ name: "Forbidden Fruit", hex: "#cc8aa7" },
 			{ name: "Figgy Pink", hex: "#e3afc7" },
 			{ name: "Wilted Rose", hex: "#ecc6d7" },
+		],
+	},
+	{
+		offset: true,
+		cells: [
+			{ name: "Disgusting Slime", hex: "#96ae4e", kind: "effects" },
+			{ name: "Dry Blood", hex: "#3f0a1c", kind: "effects" },
+			{ name: "True Blood", hex: "#8b0623", kind: "effects" },
+			{ name: "Dark Rust", hex: "#7a3010", kind: "effects" },
+			{ name: "Fresh Rust", hex: "#bc5029", kind: "effects" },
+			{ name: "Verdigris", hex: "#5cb798", kind: "effects" },
+			{ name: "Oil Stains", hex: "#323a3d", kind: "effects" },
+			{ name: "Oozing Vomit", hex: "#8fbf20", kind: "effects" },
+			{ name: "Warpaints Stabilizer", hex: "#e8e8e8", kind: "varnish" },
+			{ name: "Warpaints Retarder", hex: "#e8e8e8", kind: "varnish" },
+			{ name: "Gloss Varnish", hex: "#f0f0f0", kind: "varnish" },
+			{ name: "Matt Varnish", hex: "#e4e4e4", kind: "varnish" },
+			{ name: "Brush-On Primer", hex: "#8a8a8a", kind: "primer" },
+			{ name: "Plasma Coil Glow", hex: "#51cdf1", kind: "glow" },
+			{ name: "Data System Glow", hex: "#93c971", kind: "glow" },
+			{ name: "Lens Flare Glow", hex: "#f5ef7d", kind: "glow" },
+			{ name: "Radiation Glow", hex: "#fdb678", kind: "glow" },
+			{ name: "Power Node Glow", hex: "#f484b6", kind: "glow" },
+		],
+	},
+	{
+		offset: false,
+		cells: [
+			{ name: "Rough Iron", hex: "#32281e", kind: "metallic" },
+			{ name: "Red Copper", hex: "#724144", kind: "metallic" },
+			{ name: "Weapon Bronze", hex: "#b16613", kind: "metallic" },
+			{ name: "True Copper", hex: "#99633d", kind: "metallic" },
+			{ name: "Evil Chrome", hex: "#825542", kind: "metallic" },
+			{ name: "True Brass", hex: "#83796f", kind: "metallic" },
+			{ name: "Tainted Gold", hex: "#716c4c", kind: "metallic" },
+			{ name: "Greedy Gold", hex: "#b87d23", kind: "metallic" },
+			{ name: "Bright Gold", hex: "#967f3b", kind: "metallic" },
+			{ name: "Mithril", hex: "#a0a9a6", kind: "metallic" },
+			{ name: "Shining Silver", hex: "#868a8d", kind: "metallic" },
+			{ name: "Plate Mail Metal", hex: "#717274", kind: "metallic" },
+			{ name: "Gun Metal", hex: "#595a5e", kind: "metallic" },
+			{ name: "Cobalt Metal", hex: "#324b4f", kind: "metallic" },
+			{ name: "Death Metal", hex: "#2d2d2d", kind: "metallic" },
+			{ name: "Dark Emerald", hex: "#45542d", kind: "metallic" },
+			{ name: "Glittering Green", hex: "#328453", kind: "metallic" },
+			{ name: "Gemstone Red", hex: "#5d3d3e", kind: "metallic" },
+		],
+	},
+	{
+		offset: true,
+		cells: [
+			{ name: "Dark Tone", hex: "#171717", kind: "tone" },
+			{ name: "Strong Tone", hex: "#211715", kind: "tone" },
+			{ name: "Soft Tone", hex: "#3d2d1e", kind: "tone" },
+			{ name: "Light Tone", hex: "#5a3c0a", kind: "tone" },
+			{ name: "Sepia Tone", hex: "#533010", kind: "tone" },
+			{ name: "Rust Tone", hex: "#332011", kind: "tone" },
+			{ name: "Dark Red Tone", hex: "#260f15", kind: "tone" },
+			{ name: "Red Tone", hex: "#3d151d", kind: "tone" },
+			{ name: "Orange Tone", hex: "#52220c", kind: "tone" },
+			{ name: "Green Tone", hex: "#182a1e", kind: "tone" },
+			{ name: "Military Tone", hex: "#222512", kind: "tone" },
+			{ name: "Blue Tone", hex: "#102842", kind: "tone" },
+			{ name: "Dark Blue Tone", hex: "#131723", kind: "tone" },
+			{ name: "Purple Tone", hex: "#251d32", kind: "tone" },
+			{ name: "Magenta Tone", hex: "#500130", kind: "tone" },
+			{ name: "Strong Skin Shade", hex: "#251516", kind: "tone" },
+			{ name: "Dark Skin Shade", hex: "#2a1e22", kind: "tone" },
+			{ name: "Wash Medium", hex: "#828187", kind: "medium" },
 		],
 	},
 ];

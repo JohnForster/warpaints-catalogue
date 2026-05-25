@@ -1,3 +1,4 @@
+import type { SelectMode } from "../../types";
 import { SETS, setMembership, gmNames } from "../../data/sets";
 import styles from "./Tooltip.module.css";
 
@@ -6,8 +7,9 @@ interface Props {
 	x: number;
 	y: number;
 	visible: boolean;
-	customSelected: Set<string>;
-	selectModeOn: boolean;
+	ownedPaints: Set<string>;
+	wantedPaints: Set<string>;
+	selectMode: SelectMode;
 }
 
 export function Tooltip({
@@ -15,14 +17,17 @@ export function Tooltip({
 	x,
 	y,
 	visible,
-	customSelected,
-	selectModeOn,
+	ownedPaints,
+	wantedPaints,
+	selectMode,
 }: Props) {
 	const inSets = SETS.filter((s) => setMembership[s.id]?.has(name));
-	const isCustom = customSelected.has(name);
+	const isOwned = ownedPaints.has(name);
+	const isWanted = wantedPaints.has(name);
 
 	const lines: string[] = [];
-	if (isCustom) lines.push("Custom selection ✓");
+	if (isOwned) lines.push("Owned ✓");
+	if (isWanted) lines.push("Wanted ★");
 	inSets.forEach((s) => {
 		const gmMap = gmNames[s.id];
 		const gmAlias = gmMap?.[name];
@@ -31,9 +36,12 @@ export function Tooltip({
 		);
 	});
 
-	const modeHint = selectModeOn
-		? ` · click to ${isCustom ? "deselect" : "select"}`
-		: "";
+	const modeHint =
+		selectMode === "owned"
+			? ` · click to ${isOwned ? "unmark" : "mark owned"}`
+			: selectMode === "wanted"
+				? ` · click to ${isWanted ? "unmark" : "mark wanted"}`
+				: "";
 	const setsText =
 		(lines.length > 0 ? lines.join(" · ") : "Not in any set") + modeHint;
 

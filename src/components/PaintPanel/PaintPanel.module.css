@@ -1,0 +1,106 @@
+.panel {
+	width: 0;
+	overflow: hidden;
+	transition: width 0.2s ease;
+	flex-shrink: 0;
+}
+
+.panelOpen {
+	width: 230px;
+}
+
+.inner {
+	width: 230px;
+	padding: 10px 12px;
+	background: var(--color-background-secondary);
+	border-radius: var(--border-radius-md);
+	border: 0.5px solid var(--color-border-tertiary);
+	height: 100%;
+	overflow-y: auto;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.sectionHeader {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--color-text-primary);
+	border-left: 3px solid;
+	padding-left: 7px;
+}
+
+.sectionCount {
+	font-weight: 400;
+	color: var(--color-text-secondary);
+}
+
+.empty {
+	font-size: 11px;
+	color: var(--color-text-tertiary);
+	padding-left: 10px;
+}
+
+.list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.item {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 2px 4px;
+	border-radius: 4px;
+}
+
+.item:hover {
+	background: var(--color-background-primary);
+}
+
+.swatch {
+	width: 12px;
+	height: 12px;
+	border-radius: 2px;
+	flex-shrink: 0;
+}
+
+.itemName {
+	flex: 1;
+	font-size: 11px;
+	color: var(--color-text-primary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.removeBtn {
+	background: none;
+	border: none;
+	font-size: 14px;
+	line-height: 1;
+	color: var(--color-text-tertiary);
+	cursor: pointer;
+	padding: 0 2px;
+	opacity: 0;
+	transition: opacity 0.1s;
+}
+
+.item:hover .removeBtn {
+	opacity: 1;
+}
+
+.removeBtn:hover {
+	color: var(--color-text-primary);
+}

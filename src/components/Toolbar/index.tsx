@@ -1,27 +1,39 @@
 import type { PaintSet } from "../../data/sets";
+import type { SelectMode } from "../../types";
 import styles from "./Toolbar.module.css";
 
 interface Props {
 	sets: PaintSet[];
 	activeToggles: Record<string, boolean>;
-	selectModeOn: boolean;
-	customCount: number;
+	selectMode: SelectMode;
+	ownedCount: number;
+	wantedCount: number;
+	panelOpen: boolean;
 	onToggle: (id: string, value: boolean) => void;
-	onSelectModeChange: (value: boolean) => void;
+	onSelectModeChange: (mode: SelectMode) => void;
+	onTogglePanel: () => void;
 	onClear: () => void;
 }
 
 export function Toolbar({
 	sets,
 	activeToggles,
-	selectModeOn,
-	customCount,
+	selectMode,
+	ownedCount,
+	wantedCount,
+	panelOpen,
 	onToggle,
 	onSelectModeChange,
+	onTogglePanel,
 	onClear,
 }: Props) {
 	const warpaintSets = sets.filter((s) => s.group === "warpaint");
 	const gmSets = sets.filter((s) => s.group === "gm");
+
+	const toggle = (mode: SelectMode) =>
+		onSelectModeChange(selectMode === mode ? "off" : mode);
+
+	const hasAny = ownedCount > 0 || wantedCount > 0;
 
 	return (
 		<div class={styles.toolbar}>
@@ -55,29 +67,37 @@ export function Toolbar({
 			</div>
 
 			<div class={styles.customControls}>
-				<div class={styles.customLabel}>Custom selection</div>
-				<label class={styles.customToggle} title="Enable click-to-select mode">
-					<input
-						type="checkbox"
-						checked={selectModeOn}
-						onChange={(e) =>
-							onSelectModeChange((e.target as HTMLInputElement).checked)
-						}
-					/>
-					<div
-						class={`${styles.customActiveSwatch} ${selectModeOn ? styles.customActiveSwatchOn : ""}`}
-					/>
-					<span>
-						{selectModeOn
-							? "Selecting (click paints)"
-							: "Click paints to select"}
+				<span class={styles.customLabel}>Selection</span>
+				<button
+					class={`${styles.modeBtn} ${selectMode === "owned" ? styles.modeBtnOwned : ""}`}
+					onClick={() => toggle("owned")}
+				>
+					Mark owned
+				</button>
+				<button
+					class={`${styles.modeBtn} ${selectMode === "wanted" ? styles.modeBtnWanted : ""}`}
+					onClick={() => toggle("wanted")}
+				>
+					Mark wanted
+				</button>
+				{hasAny && (
+					<span class={styles.customCount}>
+						{ownedCount > 0 ? `${ownedCount} owned` : ""}
+						{ownedCount > 0 && wantedCount > 0 ? " · " : ""}
+						{wantedCount > 0 ? `${wantedCount} wanted` : ""}
 					</span>
-				</label>
-				{customCount > 0 && (
-					<span class={styles.customCount}>{customCount} selected</span>
 				)}
-				<button class={styles.clearBtn} onClick={onClear}>
-					Clear
+				{hasAny && (
+					<button class={styles.clearBtn} onClick={onClear}>
+						Clear all
+					</button>
+				)}
+				<button
+					class={`${styles.panelBtn} ${panelOpen ? styles.panelBtnOpen : ""}`}
+					onClick={onTogglePanel}
+					title={panelOpen ? "Close paint list" : "Open paint list"}
+				>
+					{panelOpen ? "✕" : "≡"}
 				</button>
 			</div>
 		</div>
