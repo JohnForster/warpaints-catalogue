@@ -1,4 +1,3 @@
-import { useMemo } from "preact/hooks";
 import { ROWS } from "../../data/paints";
 import styles from "./PaintPanel.module.css";
 
@@ -25,14 +24,8 @@ export function PaintPanel({
 	onRemoveWanted,
 	onMoveWantedToOwned,
 }: Props) {
-	const ownedList = useMemo(
-		() => GRID_ORDER.filter((n) => ownedPaints.has(n)),
-		[ownedPaints],
-	);
-	const wantedList = useMemo(
-		() => GRID_ORDER.filter((n) => wantedPaints.has(n)),
-		[wantedPaints],
-	);
+	const ownedList = GRID_ORDER.filter((n) => ownedPaints.has(n));
+	const wantedList = GRID_ORDER.filter((n) => wantedPaints.has(n));
 
 	return (
 		<div class={`${styles.panel} ${open ? styles.panelOpen : ""}`}>

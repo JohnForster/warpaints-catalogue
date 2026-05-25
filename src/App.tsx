@@ -32,9 +32,9 @@ export function App() {
 		y: 0,
 	});
 
-	const handleToggle = useCallback((id: string, value: boolean) => {
+	const handleToggle = (id: string, value: boolean) => {
 		setActiveToggles((prev) => ({ ...prev, [id]: value }));
-	}, []);
+	};
 
 	const handleCellClick = useCallback(
 		(name: string) => {
@@ -80,35 +80,35 @@ export function App() {
 		setTooltip((prev) => ({ ...prev, visible: false }));
 	}, []);
 
-	const handleClear = useCallback(() => {
+	const handleClear = () => {
 		setOwnedPaints(new Set());
 		setWantedPaints(new Set());
-	}, []);
+	};
 
-	const handleRemoveOwned = useCallback((name: string) => {
+	const handleRemoveOwned = (name: string) => {
 		setOwnedPaints((prev) => {
 			const next = new Set(prev);
 			next.delete(name);
 			return next;
 		});
-	}, []);
+	};
 
-	const handleRemoveWanted = useCallback((name: string) => {
+	const handleRemoveWanted = (name: string) => {
 		setWantedPaints((prev) => {
 			const next = new Set(prev);
 			next.delete(name);
 			return next;
 		});
-	}, []);
+	};
 
-	const handleMoveWantedToOwned = useCallback((name: string) => {
+	const handleMoveWantedToOwned = (name: string) => {
 		setOwnedPaints((prev) => new Set([...prev, name]));
 		setWantedPaints((prev) => {
 			const next = new Set(prev);
 			next.delete(name);
 			return next;
 		});
-	}, []);
+	};
 
 	return (
 		<div class={styles.app}>
