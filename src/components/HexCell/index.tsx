@@ -3,6 +3,7 @@ import type { Paint } from "../../data/paints";
 import type { PaintSet } from "../../data/sets";
 import { getTextColor } from "../../utils/color";
 import { hexPoints } from "../../utils/hex";
+import splatUrl from "../../assets/greyscale-splatter.webp";
 import styles from "./HexCell.module.css";
 
 function blendToward(hex: string, target: number, amount: number): string {
@@ -20,13 +21,10 @@ function paintStyle(paint: Paint): Record<string, string> {
 	const { hex, kind } = paint;
 	if (kind === "effects") {
 		return {
-			backgroundImage: [
-				"radial-gradient(circle at 25% 25%, rgba(255,255,255,0.2) 1.5px, transparent 1.5px)",
-				"radial-gradient(circle at 75% 75%, rgba(0,0,0,0.15) 1.5px, transparent 1.5px)",
-				"radial-gradient(circle at 75% 25%, rgba(255,255,255,0.12) 1px, transparent 1px)",
-			].join(", "),
-			backgroundSize: "7px 7px, 7px 7px, 5px 5px",
 			backgroundColor: hex,
+			backgroundImage: `url(${splatUrl})`,
+			backgroundSize: "cover",
+			backgroundBlendMode: "multiply",
 		};
 	}
 	if (kind === "glow") {

@@ -124,3 +124,36 @@
 .removeBtn:hover {
 	color: var(--color-text-primary);
 }
+
+@media (max-width: 600px) {
+	.panel {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		width: 100%;
+		max-height: 0;
+		overflow: hidden;
+		transition: max-height 0.2s ease;
+	}
+
+	.panelOpen {
+		width: 100%;
+		max-height: 50vh;
+	}
+
+	.inner {
+		width: 100%;
+		height: auto;
+		max-height: 50vh;
+		border-radius: 12px 12px 0 0;
+		box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.15);
+		flex-direction: row;
+		align-items: flex-start;
+	}
+
+	.section {
+		flex: 1;
+		min-width: 0;
+	}
+}

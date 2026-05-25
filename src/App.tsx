@@ -2,6 +2,7 @@ import { useState, useCallback } from "preact/hooks";
 import type { SelectMode } from "./types";
 import { SETS } from "./data/sets";
 import { Toolbar } from "./components/Toolbar";
+import { SelectionBar } from "./components/SelectionBar";
 import { HexGrid } from "./components/HexGrid";
 import { PaintPanel } from "./components/PaintPanel";
 import { Tooltip } from "./components/Tooltip";
@@ -24,7 +25,7 @@ export function App() {
 	const [ownedPaints, setOwnedPaints] = useOwnedPaints();
 	const [wantedPaints, setWantedPaints] = useWantedPaints();
 	const [selectMode, setSelectMode] = useState<SelectMode>("off");
-	const [panelOpen, setPanelOpen] = useState(false);
+	const [panelOpen, setPanelOpen] = useState(true);
 	const [tooltip, setTooltip] = useState<TooltipState>({
 		visible: false,
 		name: "",
@@ -119,16 +120,18 @@ export function App() {
 			<Toolbar
 				sets={SETS}
 				activeToggles={activeToggles}
+				onToggle={handleToggle}
+			/>
+			<SelectionBar
 				selectMode={selectMode}
 				ownedCount={ownedPaints.size}
 				wantedCount={wantedPaints.size}
 				panelOpen={panelOpen}
-				onToggle={handleToggle}
 				onSelectModeChange={setSelectMode}
 				onTogglePanel={() => setPanelOpen((o) => !o)}
 				onClear={handleClear}
 			/>
-			<div class={styles.body}>
+			<div class={`${styles.body} ${panelOpen ? styles.bodyPanelOpen : ""}`}>
 				<HexGrid
 					activeToggles={activeToggles}
 					ownedPaints={ownedPaints}
