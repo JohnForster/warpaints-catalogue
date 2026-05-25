@@ -1,0 +1,332 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #app { padding: 12px 4px; }
+  h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 14px; padding: 10px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); }
+  .toolbar-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); width: 100%; }
+  .toolbar-row { display: flex; flex-wrap: wrap; gap: 8px 16px; width: 100%; }
+  .toolbar-section { display: flex; flex-wrap: wrap; gap: 8px 16px; width: 100%; border-top: 0.5px solid var(--color-border-tertiary); padding-top: 8px; margin-top: 2px; }
+  .toolbar-section-label { font-size: 11px; color: var(--color-text-tertiary); width: 100%; margin-bottom: -4px; }
+  .set-toggle { display: flex; align-items: center; gap: 7px; cursor: pointer; user-select: none; }
+  .set-toggle input[type=checkbox] { display: none; }
+  .swatch { width: 16px; height: 16px; border-radius: 3px; border: 2px solid transparent; flex-shrink: 0; opacity: 0.4; transition: opacity 0.15s; }
+  .set-toggle:has(input:checked) .swatch { opacity: 1; }
+  .set-label { font-size: 12px; color: var(--color-text-primary); }
+  .set-count { font-size: 10px; color: var(--color-text-secondary); }
+  .custom-controls { display: flex; align-items: center; gap: 10px; border-top: 0.5px solid var(--color-border-tertiary); padding-top: 8px; margin-top: 2px; width: 100%; flex-wrap: wrap; }
+  .custom-label { font-size: 11px; color: var(--color-text-tertiary); }
+  .custom-toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; font-size: 12px; color: var(--color-text-primary); }
+  .custom-toggle input[type=checkbox] { display: none; }
+  .custom-active-swatch { width: 16px; height: 16px; border-radius: 3px; border: 2px solid #c0392b; background: #e74c3c; opacity: 0.4; transition: opacity 0.15s; flex-shrink: 0; }
+  .custom-toggle:has(input:checked) .custom-active-swatch { opacity: 1; }
+  .clear-btn { font-size: 11px; color: var(--color-text-secondary); background: none; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 3px 8px; cursor: pointer; }
+  .clear-btn:hover { background: var(--color-background-secondary); }
+  .custom-count { font-size: 11px; color: var(--color-text-secondary); }
+  .chart-wrap { width: 100%; overflow-x: auto; }
+  .hex-grid { display: flex; flex-direction: column; gap: 0; }
+  .hex-row { display: flex; gap: 0; }
+  .hex-row.offset { margin-left: 27px; }
+  .hex-cell { position: relative; width: 54px; height: 54px; flex-shrink: 0; }
+  .hex-btn { position: absolute; inset: 2px; clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); border: none; cursor: pointer; transition: filter 0.12s, transform 0.12s; display: flex; align-items: center; justify-content: center; padding: 0; }
+  .hex-btn:hover { filter: brightness(1.15); transform: scale(1.06); z-index: 10; }
+  .hex-text { font-size: 5.8px; font-weight: 500; text-align: center; line-height: 1.25; pointer-events: none; padding: 0 3px; max-width: 44px; word-wrap: break-word; }
+  .hex-ring { position: absolute; inset: 0; pointer-events: none; }
+  .hex-ring svg { width: 100%; height: 100%; }
+  .tooltip { position: fixed; background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 6px 10px; font-size: 12px; pointer-events: none; z-index: 100; max-width: 220px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); display: none; }
+  .tooltip-name { font-weight: 500; color: var(--color-text-primary); }
+  .tooltip-sets { color: var(--color-text-secondary); font-size: 11px; margin-top: 2px; line-height: 1.4; }
+  #app.select-mode .hex-btn { cursor: crosshair; }
+</style>
+
+<div id="app">
+  <h2 class="sr-only">Army Painter Warpaints Fanatic interactive colour chart with set membership and custom selection highlighting</h2>
+  <div class="toolbar">
+    <div class="toolbar-title">Highlight by set — click to toggle</div>
+    <div id="warpaint-toggles" class="toolbar-row"></div>
+    <div class="toolbar-section">
+      <div class="toolbar-section-label">GameMaster sets (fantasy paint names → Fanatic equivalents)</div>
+      <div id="gm-toggles" class="toolbar-row"></div>
+    </div>
+    <div class="custom-controls">
+      <div class="custom-label">Custom selection</div>
+      <label class="custom-toggle" title="Enable click-to-select mode">
+        <input type="checkbox" id="select-mode-toggle">
+        <div class="custom-active-swatch"></div>
+        <span id="select-mode-label">Click paints to select</span>
+      </label>
+      <span class="custom-count" id="custom-count"></span>
+      <button class="clear-btn" id="clear-btn">Clear</button>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="hex-grid" id="grid"></div>
+  </div>
+  <div class="tooltip" id="tooltip">
+    <div class="tooltip-name" id="tt-name"></div>
+    <div class="tooltip-sets" id="tt-sets"></div>
+  </div>
+</div>
+
+<script>
+const SETS = [
+  { id:'starter',    label:'Starter Set',          count:11,  color:'#4CAF50', border:'#2E7D32', group:'warpaint' },
+  { id:'mostwanted', label:'Most Wanted Set',       count:22,  color:'#2196F3', border:'#0D47A1', group:'warpaint' },
+  { id:'mega',       label:'Mega Set',              count:50,  color:'#FF9800', border:'#E65100', group:'warpaint' },
+  { id:'wargamers',  label:'Wargamers Set',         count:102, color:'#9C27B0', border:'#4A148C', group:'warpaint' },
+  { id:'adventure',  label:'Adventure Starter',     count:15,  color:'#E53935', border:'#7f0000', group:'gm' },
+  { id:'wandering',  label:'Wandering Monsters',    count:15,  color:'#00897B', border:'#004D40', group:'gm' },
+  { id:'wilderness', label:'Wilderness Adventures', count:15,  color:'#827717', border:'#3E2723', group:'gm' },
+];
+
+const starterPaints = new Set(['Matt Black','Matt White','Leather Brown','Ultramarine Blue','Greenskin','Daemonic Yellow','Pure Red','Plate Mail Metal','Greedy Gold','Strong Tone','Brush-On Primer']);
+const mostWantedPaints = new Set(['Night Sky','Uniform Grey','Skeleton Bone','Brainmatter Beige','Dragon Red','Basilisk Red','Talisman Teal','Wild Green','Olive Drab','Warped Yellow','Burning Ore','Warlock Magenta','Cultist Purple','Baron Blue','Jasper Skin','Onyx Skin','Dark Skin Shade','True Copper','Gun Metal','Disgusting Slime','Dry Blood','Brush-On Primer']);
+const megaPaints = new Set(['Matt Black','Deep Grey','Ash Grey','Matt White','Dorado Skin','Barbarian Flesh','Topaz Skin','Onyx Skin','Thunderous Blue','Wolf Grey','Ultramarine Blue','Imperial Navy','Crystal Blue','Bright Sapphire','Abyssal Blue','Hydra Turquoise','Marine Mist','Pharaoh Guard','Aqua Alchemy','Angel Green','Greenskin','Rainforest','Autumn Sage','Army Green','Necrotic Flesh','Desert Yellow','Daemonic Yellow','Ice Yellow','Ancient Stone','Oak Brown','Fur Brown','Pure Red','Lava Orange','Wicked Pink','Alien Purple','Magecast Magenta','Mulled Berry','Basilisk Red','Wyvern Fury','Weapon Bronze','Greedy Gold','Plate Mail Metal','True Blood','Fresh Rust','Oozing Vomit','Soft Tone','Strong Skin Shade','Dark Tone','Strong Tone']);
+const wargamersPaints = new Set(['Matt Black','Uniform Grey','Grey Castle','Great Hall Grey','Brainmatter Beige','Matt White','Night Sky','Stratos Blue','Runic Cobalt','Triumphant Navy','Gothic Blue','Alpha Blue','Baron Blue','Regal Blue','Royal Blue','Arctic Gem','Deep Ocean Blue','Tidal Blue','Aegis Aqua','Deep Azure','Turquoise Siren','Aquamarine','Neptune Glow','Scarab Green','Temple Gate Teal','Aqua Alchemy','Guardian Green','Eternal Hunt','Ferocious Green','Emerald Forest','Leafy Green','Electric Lime','Afterglow','Evergreen Fog','Patagon Pine','Forest Faun','Tundra Taupe','Prairie Ochre','Woodland Camo','Camouflage Green','Olive Drab','Grotesque Green','Brigandine Brown','Bootstrap Brown','Leather Brown','Paratrooper Tan','Command Khaki','Urban Buff','Wasteland Clay','Barren Dune','Dusty Skull','Tomb King Tan','Skeleton Bone','Pale Sand','Demigod Flames','Warped Yellow','Space Dust','Burning Ore','Flickering Flame','Inner Light','Resplendent Red','Legendary Red','Violent Vermillion','Tree Ancient','Dryad Brown','Ruddy Umber','Buffed Hide','Molten Lava','Glowing Inferno','Fiendish Yellow','Mossy Green','Amulet Aqua','Vivid Volt','Medieval Forest','Boney Spikes','Ancient Stone','Obsidian Skin','Mocca Skin','Amber Skin','Quartz Skin','Opal Skin','Pearl Skin','Carnelian Skin','Tiger Eye Skin','Raging Rouge','Sacred Scarlet','Blood Chalice','Raging Rose','Angelic Red','Spellbound Fuchsia','Enchanted Pink','Diviner Light','Impish Rouge','Pixie Pink','Weird Elixir','Pink Potion','Doomfire Drab','Elder Flower','Forbidden Fruit','Figgy Pink','Wilted Rose','Diabolic Plum','Hexed Violet','Violet Lavender','Kraken Lavender','Terrestial Titan','Augur Blue','Shieldwall Blue','Phalanx Blue','Worn Stone','Company Grey','Brigade Grey','Gargoyle Grey','True Copper','Gun Metal','Weapon Bronze']);
+const adventurePaints = new Set(['Matt Black','Uniform Grey','Matt White','Daemonic Yellow','Crystal Blue','Pure Red','Greenskin','Leather Brown','Barbarian Flesh','Burning Ore','Plate Mail Metal','Greedy Gold','Strong Tone','True Blood','Brush-On Primer']);
+const wanderingPaints = new Set(['Mulled Berry','Glowing Inferno','Boney Spikes','Magecast Magenta','Deep Ocean Blue','Wolf Grey','Marine Mist','Brigandine Brown','Prairie Ochre','Necrotic Flesh','Eternal Hunt','True Copper','Dark Tone','Fresh Rust','Brush-On Primer']);
+const wildernessAdventuresPaints = new Set(['Leafy Green','Scarab Green','Medieval Forest','Ultramarine Blue','Dragon Red','Alien Purple','Ice Yellow','Oak Brown','Carnelian Skin','Topaz Skin','Plate Mail Metal','Dark Tone','Fresh Rust','Oozing Vomit','Brush-On Primer']);
+
+const gmNames = {
+  adventure: {'Matt Black':'Chaotic Black','Uniform Grey':'Orc Grey','Matt White':'Lawful White','Daemonic Yellow':'Angelic Yellow','Crystal Blue':'Kraken Blue','Pure Red':'Neutral Red','Greenskin':'Elven Green','Leather Brown':'Soft Leather','Barbarian Flesh':'Rosy Skin','Burning Ore':'Wildfire Orange','Plate Mail Metal':'Plate Mail Metal','Greedy Gold':'Dwarf Gold','Strong Tone':'Strong Tone','True Blood':'Fresh Blood','Brush-On Primer':'Brush-On Primer'},
+  wandering: {'Mulled Berry':'Dungeon Fungus','Glowing Inferno':'Phantasmal Illusion','Boney Spikes':'Skeleton Bones','Magecast Magenta':'Mutant Purple','Deep Ocean Blue':'Magi Missile','Wolf Grey':'Lycanthrope Grey','Marine Mist':'Gorgon Skin','Brigandine Brown':'Rigid Leather','Prairie Ochre':'Warlock Hex','Necrotic Flesh':'Zombie Flesh','Eternal Hunt':'Cursed Weapon','True Copper':'Copper Coin','Dark Tone':'Dark Tone','Fresh Rust':'True Rust','Brush-On Primer':'Brush-On Primer'},
+  wilderness: {'Leafy Green':'Dryad Green','Scarab Green':'Polymorph Green','Medieval Forest':'Poisoned Leaf','Ultramarine Blue':'Aesir Gem','Dragon Red':'Fire Dragon','Alien Purple':'Wyrm Blood','Ice Yellow':'Hobgoblin Yellow','Oak Brown':'Bear Brown','Carnelian Skin':'Carnelian Skin','Topaz Skin':'Topaz Skin','Plate Mail Metal':'Meteorite Metal','Dark Tone':'Swamp Tone','Fresh Rust':'Rust Tone','Oozing Vomit':'Cauldron Ooze','Brush-On Primer':'Brush-On Primer'}
+};
+
+const setMembership = {
+  starter:starterPaints, mostwanted:mostWantedPaints, mega:megaPaints, wargamers:wargamersPaints,
+  adventure:adventurePaints, wandering:wanderingPaints, wilderness:wildernessAdventuresPaints
+};
+
+const activeToggles = {};
+SETS.forEach(s => activeToggles[s.id] = false);
+
+const customSelected = new Set();
+let selectModeOn = false;
+
+const ROWS = [
+  { offset:false, cells:[
+    {name:'Matt Black',hex:'#1a1a1a'},{name:'Deep Grey',hex:'#4a4a4a'},{name:'Uniform Grey',hex:'#7a7a7a'},{name:'Ash Grey',hex:'#a8a8a8'},{name:'Company Grey',hex:'#8f8d8a'},{name:'Brigade Grey',hex:'#b0ada8'},{name:'Grey Castle',hex:'#c8c5bf'},{name:'Gargoyle Grey',hex:'#9e9990'},{name:'Great Hall Grey',hex:'#d2cec8'},{name:'Worn Stone',hex:'#c4b89a'},{name:'Brainmatter Beige',hex:'#d4c8a8'},{name:'Matt White',hex:'#f0f0f0'},{name:'Moonstone Skin',hex:'#e8d4c0'},{name:'Agate Skin',hex:'#d4b090'},{name:'Barbarian Flesh',hex:'#c89070'},{name:'Ruby Skin',hex:'#c07858'},{name:'Opal Skin',hex:'#e8c8a8'},{name:'Pearl Skin',hex:'#f0dcc8'}
+  ]},
+  { offset:true, cells:[
+    {name:'Basilisk Red',hex:'#8b1a1a'},{name:'Wyvern Fury',hex:'#b82020'},{name:'Dragon Red',hex:'#cc2828'},{name:'Pure Red',hex:'#e03030'},{name:'Blood Chalice',hex:'#c01818'},{name:'Raging Rose',hex:'#d44060'},{name:'Resplendent Red',hex:'#d83048'},{name:'Angelic Red',hex:'#e85870'},{name:'Legendary Red',hex:'#f07080'},{name:'Sacred Scarlet',hex:'#c03040'},{name:'Violent Vermillion',hex:'#d84828'},{name:'Raging Rouge',hex:'#c85060'},{name:'Carnelian Skin',hex:'#c87860'},{name:'Tiger Eye Skin',hex:'#c87830'},{name:'Topaz Skin',hex:'#d4a060'},{name:'Jasper Skin',hex:'#d4b888'},{name:'Tourmaline Skin',hex:'#c8a888'},{name:'Leopard Stone Skin',hex:'#c4a870'}
+  ]},
+  { offset:false, cells:[
+    {name:'Oak Brown',hex:'#5c3a1a'},{name:'Tree Ancient',hex:'#3d2a12'},{name:'Dryad Brown',hex:'#7a4a20'},{name:'Fur Brown',hex:'#8a5530'},{name:'Ruddy Umber',hex:'#9a6038'},{name:'Buffed Hide',hex:'#b8885a'},{name:'Brigandine Brown',hex:'#6a4028'},{name:'Bootstrap Brown',hex:'#7a4a30'},{name:'Leather Brown',hex:'#9a6040'},{name:'Paratrooper Tan',hex:'#b8904e'},{name:'Command Khaki',hex:'#b09060'},{name:'Urban Buff',hex:'#c8aa78'},{name:'Obsidian Skin',hex:'#2a2018'},{name:'Onyx Skin',hex:'#3a2c20'},{name:'Mocca Skin',hex:'#6a4830'},{name:'Amber Skin',hex:'#c88840'},{name:'Dorado Skin',hex:'#c49860'},{name:'Quartz Skin',hex:'#d4bc98'}
+  ]},
+  { offset:true, cells:[
+    {name:'Molten Lava',hex:'#c83010'},{name:'Burning Ore',hex:'#d84820'},{name:'Lava Orange',hex:'#e06028'},{name:'Flickering Flame',hex:'#e87830'},{name:'Glowing Inferno',hex:'#f09040'},{name:'Inner Light',hex:'#f8b858'},{name:'Demigod Flames',hex:'#e89028'},{name:'Fiendish Yellow',hex:'#e8b030'},{name:'Daemonic Yellow',hex:'#e8c828'},{name:'Warped Yellow',hex:'#d8d040'},{name:'Space Dust',hex:'#b8b860'},{name:'Ice Yellow',hex:'#e8e8a0'},{name:'Dusty Skull',hex:'#c8ba88'},{name:'Tomb King Tan',hex:'#b89860'},{name:'Skeleton Bone',hex:'#e0d098'},{name:'Ancient Stone',hex:'#c0b080'},{name:'Boney Spikes',hex:'#d8c898'},{name:'Pale Sand',hex:'#f0e8c0'}
+  ]},
+  { offset:false, cells:[
+    {name:'Angel Green',hex:'#006040'},{name:'Guardian Green',hex:'#188050'},{name:'Greenskin',hex:'#30a040'},{name:'Eternal Hunt',hex:'#208838'},{name:'Wild Green',hex:'#40b840'},{name:'Ferocious Green',hex:'#58c050'},{name:'Emerald Forest',hex:'#30a060'},{name:'Leafy Green',hex:'#68c860'},{name:'Rainforest',hex:'#40a850'},{name:'Electric Lime',hex:'#90d040'},{name:'Vivid Volt',hex:'#b0d820'},{name:'Afterglow',hex:'#c8e040'},{name:'Tundra Taupe',hex:'#808870'},{name:'Prairie Ochre',hex:'#9a9050'},{name:'Desert Yellow',hex:'#c8b040'},{name:'Wasteland Clay',hex:'#b89060'},{name:'Burnt Turf',hex:'#8a7040'},{name:'Barren Dune',hex:'#c8a860'}
+  ]},
+  { offset:true, cells:[
+    {name:'Woodland Camo',hex:'#506838'},{name:'Army Green',hex:'#406030'},{name:'Camouflage Green',hex:'#607850'},{name:'Olive Drab',hex:'#788850'},{name:'Necrotic Flesh',hex:'#a0a840'},{name:'Grotesque Green',hex:'#708848'},{name:'Evergreen Fog',hex:'#607858'},{name:'Medieval Forest',hex:'#486050'},{name:'Patagon Pine',hex:'#384838'},{name:'Autumn Sage',hex:'#889060'},{name:'Forest Faun',hex:'#788858'},{name:'Mossy Green',hex:'#508058'},{name:'Scarab Green',hex:'#106048'},{name:'Temple Gate Teal',hex:'#108070'},{name:'Pharaoh Guard',hex:'#109080'},{name:'Talisman Teal',hex:'#10a898'},{name:'Aqua Alchemy',hex:'#30c0b0'},{name:'Amulet Aqua',hex:'#60d0c0'}
+  ]},
+  { offset:false, cells:[
+    {name:'Deep Azure',hex:'#0c4878'},{name:'Hydra Turquoise',hex:'#0878a8'},{name:'Turquoise Siren',hex:'#0898b8'},{name:'Aquamarine',hex:'#30a8c0'},{name:'Neptune Glow',hex:'#60b8c8'},{name:'Marine Mist',hex:'#90c8d0'},{name:'Deep Ocean Blue',hex:'#0c3860'},{name:'Abyssal Blue',hex:'#0c4880'},{name:'Tidal Blue',hex:'#1060a0'},{name:'Phalanx Blue',hex:'#1878b0'},{name:'Shieldwall Blue',hex:'#3090c0'},{name:'Aegis Aqua',hex:'#50a8c0'},{name:'Imperial Navy',hex:'#0c2848'},{name:'Regal Blue',hex:'#183880'},{name:'Royal Blue',hex:'#2050b0'},{name:'Crystal Blue',hex:'#4080d0'},{name:'Arctic Gem',hex:'#80b0e0'},{name:'Bright Sapphire',hex:'#4090e0'}
+  ]},
+  { offset:true, cells:[
+    {name:'Night Sky',hex:'#101828'},{name:'Thunderous Blue',hex:'#182840'},{name:'Stratos Blue',hex:'#202850'},{name:'Wolf Grey',hex:'#505878'},{name:'Runic Cobalt',hex:'#304880'},{name:'Frost Blue',hex:'#8098c0'},{name:'Triumphant Navy',hex:'#183060'},{name:'Gothic Blue',hex:'#284878'},{name:'Ultramarine Blue',hex:'#2840b0'},{name:'Alpha Blue',hex:'#4060c0'},{name:'Baron Blue',hex:'#6080d0'},{name:'Augur Blue',hex:'#8098c8'},{name:'Terrestial Titan',hex:'#405088'},{name:'Alien Purple',hex:'#603898'},{name:'Cultist Purple',hex:'#7838a8'},{name:'Hexed Violet',hex:'#6048a0'},{name:'Violet Lavender',hex:'#8060b8'},{name:'Kraken Lavender',hex:'#a080d0'}
+  ]},
+  { offset:false, cells:[
+    {name:'Diabolic Plum',hex:'#3a1848'},{name:'Magecast Magenta',hex:'#882060'},{name:'Warlock Magenta',hex:'#a02878'},{name:'Spellbound Fuchsia',hex:'#c03080'},{name:'Enchanted Pink',hex:'#d04888'},{name:'Diviner Light',hex:'#e06898'},{name:'Wicked Pink',hex:'#e83078'},{name:'Impish Rouge',hex:'#d84870'},{name:'Pixie Pink',hex:'#e87898'},{name:'Weird Elixir',hex:'#d090c0'},{name:'Pink Potion',hex:'#f0a8c8'},{name:'Doomfire Drab',hex:'#886070'},{name:'Mulled Berry',hex:'#5a1830'},{name:'Moldy Wine',hex:'#7a3048'},{name:'Elder Flower',hex:'#b06880'},{name:'Forbidden Fruit',hex:'#903060'},{name:'Figgy Pink',hex:'#c07888'},{name:'Wilted Rose',hex:'#d09898'}
+  ]},
+];
+
+function getTextColor(hex) {
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return (r*299+g*587+b*114)/1000>128?'#1a1a1a':'#f5f5f5';
+}
+
+function getActiveSets(name) {
+  return SETS.filter(s => activeToggles[s.id] && setMembership[s.id] && setMembership[s.id].has(name));
+}
+
+function hexPath(size) {
+  const cx=size/2,cy=size/2,r=size/2-1.5;
+  const pts=Array.from({length:6},(_,i)=>{
+    const a=Math.PI/180*(60*i-30);
+    return `${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`;
+  });
+  return `M${pts.join('L')}Z`;
+}
+
+const CUSTOM_COLOR = '#e74c3c';
+const CUSTOM_BORDER = '#c0392b';
+
+function updateRings() {
+  ROWS.forEach(row=>{
+    row.cells.forEach(cell=>{
+      const ringEl=document.getElementById('ring-'+cell.name.replace(/[\s&]/g,'_'));
+      if(!ringEl) return;
+      const active=getActiveSets(cell.name);
+      const isCustom=customSelected.has(cell.name);
+      const svg=ringEl.querySelector('svg');
+
+      svg.innerHTML='';
+
+      // Draw set rings (stacked outward, 2px each, 1px gap)
+      active.forEach((set,i)=>{
+        const offset=i*3;
+        const r2=(54/2)-1.5-offset;
+        const cx=27,cy=27;
+        const pts=Array.from({length:6},(_,j)=>{
+          const a=Math.PI/180*(60*j-30);
+          return `${cx+r2*Math.cos(a)},${cy+r2*Math.sin(a)}`;
+        });
+        const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+        path.setAttribute('d',`M${pts.join('L')}Z`);
+        path.setAttribute('fill','none');
+        path.setAttribute('stroke',set.border);
+        path.setAttribute('stroke-width','2');
+        svg.appendChild(path);
+      });
+
+      // Custom ring (innermost, white gap then red)
+      if(isCustom){
+        const offset=active.length*3;
+        const r3=(54/2)-1.5-offset;
+        const cx=27,cy=27;
+        const pts=Array.from({length:6},(_,j)=>{
+          const a=Math.PI/180*(60*j-30);
+          return `${cx+r3*Math.cos(a)},${cy+r3*Math.sin(a)}`;
+        });
+        const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+        path.setAttribute('d',`M${pts.join('L')}Z`);
+        path.setAttribute('fill','none');
+        path.setAttribute('stroke',CUSTOM_BORDER);
+        path.setAttribute('stroke-width','2');
+        path.setAttribute('stroke-dasharray','4 2');
+        svg.appendChild(path);
+      }
+    });
+  });
+}
+
+function updateCustomCount() {
+  const el=document.getElementById('custom-count');
+  el.textContent=customSelected.size>0?`${customSelected.size} selected`:'';
+}
+
+function buildGrid() {
+  const grid=document.getElementById('grid');
+  grid.innerHTML='';
+  ROWS.forEach(row=>{
+    const rowEl=document.createElement('div');
+    rowEl.className='hex-row'+(row.offset?' offset':'');
+    row.cells.forEach(cell=>{
+      const cellEl=document.createElement('div');
+      cellEl.className='hex-cell';
+      const btn=document.createElement('button');
+      btn.className='hex-btn';
+      btn.style.background=cell.hex;
+      const label=document.createElement('span');
+      label.className='hex-text';
+      label.style.color=getTextColor(cell.hex);
+      label.textContent=cell.name;
+      btn.appendChild(label);
+
+      const ringEl=document.createElement('div');
+      ringEl.className='hex-ring';
+      ringEl.id='ring-'+cell.name.replace(/[\s&]/g,'_');
+      ringEl.innerHTML=`<svg viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg"></svg>`;
+
+      btn.addEventListener('click',()=>{
+        if(!selectModeOn) return;
+        if(customSelected.has(cell.name)){
+          customSelected.delete(cell.name);
+        } else {
+          customSelected.add(cell.name);
+        }
+        updateRings();
+        updateCustomCount();
+      });
+
+      btn.addEventListener('mouseenter',(e)=>showTooltip(e,cell.name));
+      btn.addEventListener('mouseleave',hideTooltip);
+      btn.addEventListener('mousemove',(e)=>moveTooltip(e));
+
+      cellEl.appendChild(btn);
+      cellEl.appendChild(ringEl);
+      rowEl.appendChild(cellEl);
+    });
+    grid.appendChild(rowEl);
+  });
+}
+
+function showTooltip(e,name) {
+  const tt=document.getElementById('tooltip');
+  document.getElementById('tt-name').textContent=name;
+  const inSets=SETS.filter(s=>setMembership[s.id]&&setMembership[s.id].has(name));
+  let lines=[];
+  inSets.forEach(s=>{
+    let line=s.label;
+    const gmMap=gmNames[s.id];
+    if(gmMap&&gmMap[name]&&gmMap[name]!==name) line+=` (as "${gmMap[name]}")`;
+    lines.push(line);
+  });
+  const isCustom=customSelected.has(name);
+  if(isCustom) lines.unshift('Custom selection ✓');
+  const modeHint=selectModeOn?' · click to '+(isCustom?'deselect':'select'):'';
+  document.getElementById('tt-sets').textContent=(lines.length>0?lines.join(' · '):'Not in any set')+modeHint;
+  tt.style.display='block';
+  moveTooltip(e);
+}
+
+function moveTooltip(e) {
+  const tt=document.getElementById('tooltip');
+  tt.style.left=(e.clientX+12)+'px';
+  tt.style.top=(e.clientY-8)+'px';
+}
+
+function hideTooltip() {
+  document.getElementById('tooltip').style.display='none';
+}
+
+function buildToolbar() {
+  SETS.forEach(set=>{
+    const container=document.getElementById(set.group==='gm'?'gm-toggles':'warpaint-toggles');
+    const label=document.createElement('label');
+    label.className='set-toggle';
+    const input=document.createElement('input');
+    input.type='checkbox';
+    input.addEventListener('change',()=>{
+      activeToggles[set.id]=input.checked;
+      swatch.style.opacity=input.checked?'1':'0.4';
+      updateRings();
+    });
+    const swatch=document.createElement('div');
+    swatch.className='swatch';
+    swatch.style.background=set.color;
+    swatch.style.borderColor=set.border;
+    const lbl=document.createElement('span');
+    lbl.className='set-label';
+    lbl.textContent=set.label;
+    const cnt=document.createElement('span');
+    cnt.className='set-count';
+    cnt.textContent=`(${set.count})`;
+    label.appendChild(input);
+    label.appendChild(swatch);
+    label.appendChild(lbl);
+    label.appendChild(cnt);
+    container.appendChild(label);
+  });
+
+  document.getElementById('select-mode-toggle').addEventListener('change', function() {
+    selectModeOn=this.checked;
+    document.getElementById('app').classList.toggle('select-mode',selectModeOn);
+    document.getElementById('select-mode-label').textContent=selectModeOn?'Selecting (click paints)':'Click paints to select';
+  });
+
+  document.getElementById('clear-btn').addEventListener('click',()=>{
+    customSelected.clear();
+    updateRings();
+    updateCustomCount();
+  });
+}
+
+buildGrid();
+buildToolbar();
+updateRings();
+</script>

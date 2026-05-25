@@ -1,0 +1,111 @@
+export interface Paint {
+  name: string;
+  hex: string;
+}
+
+export interface PaintRow {
+  offset: boolean;
+  cells: Paint[];
+}
+
+export const ROWS: PaintRow[] = [
+  { offset: false, cells: [
+    { name: 'Matt Black',          hex: '#1a1a1a' }, { name: 'Deep Grey',           hex: '#4a4a4a' },
+    { name: 'Uniform Grey',        hex: '#7a7a7a' }, { name: 'Ash Grey',            hex: '#a8a8a8' },
+    { name: 'Company Grey',        hex: '#8f8d8a' }, { name: 'Brigade Grey',        hex: '#b0ada8' },
+    { name: 'Grey Castle',         hex: '#c8c5bf' }, { name: 'Gargoyle Grey',       hex: '#9e9990' },
+    { name: 'Great Hall Grey',     hex: '#d2cec8' }, { name: 'Worn Stone',          hex: '#c4b89a' },
+    { name: 'Brainmatter Beige',   hex: '#d4c8a8' }, { name: 'Matt White',          hex: '#f0f0f0' },
+    { name: 'Moonstone Skin',      hex: '#e8d4c0' }, { name: 'Agate Skin',          hex: '#d4b090' },
+    { name: 'Barbarian Flesh',     hex: '#c89070' }, { name: 'Ruby Skin',           hex: '#c07858' },
+    { name: 'Opal Skin',           hex: '#e8c8a8' }, { name: 'Pearl Skin',          hex: '#f0dcc8' },
+  ]},
+  { offset: true, cells: [
+    { name: 'Basilisk Red',        hex: '#8b1a1a' }, { name: 'Wyvern Fury',         hex: '#b82020' },
+    { name: 'Dragon Red',          hex: '#cc2828' }, { name: 'Pure Red',            hex: '#e03030' },
+    { name: 'Blood Chalice',       hex: '#c01818' }, { name: 'Raging Rose',         hex: '#d44060' },
+    { name: 'Resplendent Red',     hex: '#d83048' }, { name: 'Angelic Red',         hex: '#e85870' },
+    { name: 'Legendary Red',       hex: '#f07080' }, { name: 'Sacred Scarlet',      hex: '#c03040' },
+    { name: 'Violent Vermillion',  hex: '#d84828' }, { name: 'Raging Rouge',        hex: '#c85060' },
+    { name: 'Carnelian Skin',      hex: '#c87860' }, { name: 'Tiger Eye Skin',      hex: '#c87830' },
+    { name: 'Topaz Skin',          hex: '#d4a060' }, { name: 'Jasper Skin',         hex: '#d4b888' },
+    { name: 'Tourmaline Skin',     hex: '#c8a888' }, { name: 'Leopard Stone Skin',  hex: '#c4a870' },
+  ]},
+  { offset: false, cells: [
+    { name: 'Oak Brown',           hex: '#5c3a1a' }, { name: 'Tree Ancient',        hex: '#3d2a12' },
+    { name: 'Dryad Brown',         hex: '#7a4a20' }, { name: 'Fur Brown',           hex: '#8a5530' },
+    { name: 'Ruddy Umber',         hex: '#9a6038' }, { name: 'Buffed Hide',         hex: '#b8885a' },
+    { name: 'Brigandine Brown',    hex: '#6a4028' }, { name: 'Bootstrap Brown',     hex: '#7a4a30' },
+    { name: 'Leather Brown',       hex: '#9a6040' }, { name: 'Paratrooper Tan',     hex: '#b8904e' },
+    { name: 'Command Khaki',       hex: '#b09060' }, { name: 'Urban Buff',          hex: '#c8aa78' },
+    { name: 'Obsidian Skin',       hex: '#2a2018' }, { name: 'Onyx Skin',           hex: '#3a2c20' },
+    { name: 'Mocca Skin',          hex: '#6a4830' }, { name: 'Amber Skin',          hex: '#c88840' },
+    { name: 'Dorado Skin',         hex: '#c49860' }, { name: 'Quartz Skin',         hex: '#d4bc98' },
+  ]},
+  { offset: true, cells: [
+    { name: 'Molten Lava',         hex: '#c83010' }, { name: 'Burning Ore',         hex: '#d84820' },
+    { name: 'Lava Orange',         hex: '#e06028' }, { name: 'Flickering Flame',    hex: '#e87830' },
+    { name: 'Glowing Inferno',     hex: '#f09040' }, { name: 'Inner Light',         hex: '#f8b858' },
+    { name: 'Demigod Flames',      hex: '#e89028' }, { name: 'Fiendish Yellow',     hex: '#e8b030' },
+    { name: 'Daemonic Yellow',     hex: '#e8c828' }, { name: 'Warped Yellow',       hex: '#d8d040' },
+    { name: 'Space Dust',          hex: '#b8b860' }, { name: 'Ice Yellow',          hex: '#e8e8a0' },
+    { name: 'Dusty Skull',         hex: '#c8ba88' }, { name: 'Tomb King Tan',       hex: '#b89860' },
+    { name: 'Skeleton Bone',       hex: '#e0d098' }, { name: 'Ancient Stone',       hex: '#c0b080' },
+    { name: 'Boney Spikes',        hex: '#d8c898' }, { name: 'Pale Sand',           hex: '#f0e8c0' },
+  ]},
+  { offset: false, cells: [
+    { name: 'Angel Green',         hex: '#006040' }, { name: 'Guardian Green',      hex: '#188050' },
+    { name: 'Greenskin',           hex: '#30a040' }, { name: 'Eternal Hunt',        hex: '#208838' },
+    { name: 'Wild Green',          hex: '#40b840' }, { name: 'Ferocious Green',     hex: '#58c050' },
+    { name: 'Emerald Forest',      hex: '#30a060' }, { name: 'Leafy Green',         hex: '#68c860' },
+    { name: 'Rainforest',          hex: '#40a850' }, { name: 'Electric Lime',       hex: '#90d040' },
+    { name: 'Vivid Volt',          hex: '#b0d820' }, { name: 'Afterglow',           hex: '#c8e040' },
+    { name: 'Tundra Taupe',        hex: '#808870' }, { name: 'Prairie Ochre',       hex: '#9a9050' },
+    { name: 'Desert Yellow',       hex: '#c8b040' }, { name: 'Wasteland Clay',      hex: '#b89060' },
+    { name: 'Burnt Turf',          hex: '#8a7040' }, { name: 'Barren Dune',         hex: '#c8a860' },
+  ]},
+  { offset: true, cells: [
+    { name: 'Woodland Camo',       hex: '#506838' }, { name: 'Army Green',          hex: '#406030' },
+    { name: 'Camouflage Green',    hex: '#607850' }, { name: 'Olive Drab',          hex: '#788850' },
+    { name: 'Necrotic Flesh',      hex: '#a0a840' }, { name: 'Grotesque Green',     hex: '#708848' },
+    { name: 'Evergreen Fog',       hex: '#607858' }, { name: 'Medieval Forest',     hex: '#486050' },
+    { name: 'Patagon Pine',        hex: '#384838' }, { name: 'Autumn Sage',         hex: '#889060' },
+    { name: 'Forest Faun',         hex: '#788858' }, { name: 'Mossy Green',         hex: '#508058' },
+    { name: 'Scarab Green',        hex: '#106048' }, { name: 'Temple Gate Teal',    hex: '#108070' },
+    { name: 'Pharaoh Guard',       hex: '#109080' }, { name: 'Talisman Teal',       hex: '#10a898' },
+    { name: 'Aqua Alchemy',        hex: '#30c0b0' }, { name: 'Amulet Aqua',         hex: '#60d0c0' },
+  ]},
+  { offset: false, cells: [
+    { name: 'Deep Azure',          hex: '#0c4878' }, { name: 'Hydra Turquoise',     hex: '#0878a8' },
+    { name: 'Turquoise Siren',     hex: '#0898b8' }, { name: 'Aquamarine',          hex: '#30a8c0' },
+    { name: 'Neptune Glow',        hex: '#60b8c8' }, { name: 'Marine Mist',         hex: '#90c8d0' },
+    { name: 'Deep Ocean Blue',     hex: '#0c3860' }, { name: 'Abyssal Blue',        hex: '#0c4880' },
+    { name: 'Tidal Blue',          hex: '#1060a0' }, { name: 'Phalanx Blue',        hex: '#1878b0' },
+    { name: 'Shieldwall Blue',     hex: '#3090c0' }, { name: 'Aegis Aqua',          hex: '#50a8c0' },
+    { name: 'Imperial Navy',       hex: '#0c2848' }, { name: 'Regal Blue',          hex: '#183880' },
+    { name: 'Royal Blue',          hex: '#2050b0' }, { name: 'Crystal Blue',        hex: '#4080d0' },
+    { name: 'Arctic Gem',          hex: '#80b0e0' }, { name: 'Bright Sapphire',     hex: '#4090e0' },
+  ]},
+  { offset: true, cells: [
+    { name: 'Night Sky',           hex: '#101828' }, { name: 'Thunderous Blue',     hex: '#182840' },
+    { name: 'Stratos Blue',        hex: '#202850' }, { name: 'Wolf Grey',           hex: '#505878' },
+    { name: 'Runic Cobalt',        hex: '#304880' }, { name: 'Frost Blue',          hex: '#8098c0' },
+    { name: 'Triumphant Navy',     hex: '#183060' }, { name: 'Gothic Blue',         hex: '#284878' },
+    { name: 'Ultramarine Blue',    hex: '#2840b0' }, { name: 'Alpha Blue',          hex: '#4060c0' },
+    { name: 'Baron Blue',          hex: '#6080d0' }, { name: 'Augur Blue',          hex: '#8098c8' },
+    { name: 'Terrestial Titan',    hex: '#405088' }, { name: 'Alien Purple',        hex: '#603898' },
+    { name: 'Cultist Purple',      hex: '#7838a8' }, { name: 'Hexed Violet',        hex: '#6048a0' },
+    { name: 'Violet Lavender',     hex: '#8060b8' }, { name: 'Kraken Lavender',     hex: '#a080d0' },
+  ]},
+  { offset: false, cells: [
+    { name: 'Diabolic Plum',       hex: '#3a1848' }, { name: 'Magecast Magenta',    hex: '#882060' },
+    { name: 'Warlock Magenta',     hex: '#a02878' }, { name: 'Spellbound Fuchsia',  hex: '#c03080' },
+    { name: 'Enchanted Pink',      hex: '#d04888' }, { name: 'Diviner Light',       hex: '#e06898' },
+    { name: 'Wicked Pink',         hex: '#e83078' }, { name: 'Impish Rouge',        hex: '#d84870' },
+    { name: 'Pixie Pink',          hex: '#e87898' }, { name: 'Weird Elixir',        hex: '#d090c0' },
+    { name: 'Pink Potion',         hex: '#f0a8c8' }, { name: 'Doomfire Drab',       hex: '#886070' },
+    { name: 'Mulled Berry',        hex: '#5a1830' }, { name: 'Moldy Wine',          hex: '#7a3048' },
+    { name: 'Elder Flower',        hex: '#b06880' }, { name: 'Forbidden Fruit',     hex: '#903060' },
+    { name: 'Figgy Pink',          hex: '#c07888' }, { name: 'Wilted Rose',         hex: '#d09898' },
+  ]},
+];

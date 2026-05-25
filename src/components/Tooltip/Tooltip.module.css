@@ -1,0 +1,24 @@
+.tooltip {
+  position: fixed;
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 6px 10px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 100;
+  max-width: 220px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.tooltipName {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.tooltipSets {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  margin-top: 2px;
+  line-height: 1.4;
+}
