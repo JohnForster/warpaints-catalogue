@@ -3,6 +3,7 @@ import { SETS } from './data/sets';
 import { Toolbar } from './components/Toolbar';
 import { HexGrid } from './components/HexGrid';
 import { Tooltip } from './components/Tooltip';
+import { useOwnedPaints } from './hooks/useOwnedPaints';
 import styles from './App.module.css';
 
 const initialToggles = Object.fromEntries(SETS.map(s => [s.id, false]));
@@ -16,7 +17,7 @@ interface TooltipState {
 
 export function App() {
   const [activeToggles, setActiveToggles] = useState<Record<string, boolean>>(initialToggles);
-  const [customSelected, setCustomSelected] = useState<Set<string>>(new Set());
+  const [customSelected, setCustomSelected] = useOwnedPaints();
   const [selectModeOn, setSelectModeOn] = useState(false);
   const [tooltip, setTooltip] = useState<TooltipState>({ visible: false, name: '', x: 0, y: 0 });
 

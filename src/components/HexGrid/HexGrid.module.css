@@ -6,14 +6,16 @@
 .hexGrid {
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
 .hexRow {
   display: flex;
-  gap: 0;
+}
+
+.hexRow + .hexRow {
+  margin-top: -17px;
 }
 
 .hexRowOffset {
-  margin-left: 27px;
+  margin-left: 31px;
 }

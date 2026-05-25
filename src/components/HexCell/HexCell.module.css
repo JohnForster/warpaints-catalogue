@@ -1,8 +1,9 @@
 .hexCell {
   position: relative;
-  width: 54px;
-  height: 54px;
+  width: 70px;
+  height: 70px;
   flex-shrink: 0;
+  margin-left: -8px;
 }
 
 .hexBtn {
@@ -11,7 +12,9 @@
   clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
   border: none;
   cursor: pointer;
-  transition: filter 0.12s, transform 0.12s;
+  transition:
+    filter 0.12s,
+    transform 0.12s;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -29,13 +32,13 @@
 }
 
 .hexText {
-  font-size: 5.8px;
+  font-size: 9px;
   font-weight: 500;
   text-align: center;
   line-height: 1.25;
   pointer-events: none;
-  padding: 0 3px;
-  max-width: 44px;
+  padding: 0 4px;
+  max-width: 56px;
   word-wrap: break-word;
 }
 
